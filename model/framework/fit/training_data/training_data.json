@@ -1,0 +1,42 @@
+{
+  "eos_id": "eos65rt",
+  "slug": "deepfl-logp",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "regression",
+  "status": "extracted",
+  "caveat": "The model was trained on 10,527 OPERA logP values plus 222 molecules added by the authors, some with logD instead of logP. The OPERA structures are the desalted forms in the source file. The exact training file was not published: it is rebuilt here from its two parts.",
+  "licence_note": "The OPERA values come from PHYSPROP and are distributed by the authors in their GitHub repository. The 222 added molecules are Table S4 of the CC BY 4.0 article.",
+  "label_origin": "measured",
+  "negatives": "none",
+  "training_subset": "train_split",
+  "n_trained": 10749,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "clogp",
+      "status": "extracted",
+      "file": "data/clogp.csv",
+      "n_rows": 10749,
+      "label_type": "continuous",
+      "label_rule": "logP, log10 of the octanol-water partition coefficient; some of the 222 added molecules have logD (pH not given in the paper)",
+      "n_excluded": 0,
+      "n_dropped": 10,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/k-soliman/DeepFl-LogP/blob/1e030ea82e216c2e9fe1efb5ce449bcc4de681a2/Dataset.zip",
+      "source_key": "Dataset/TR_LogP_10537.sdf, molecule blocks and field LogP (rows 1 to 10,527); Table S4 of the article, columns SMILE and LogP (rows 10,528 to 10,749)",
+      "dataset_url": "https://doi.org/10.1038/s41598-021-86460-3",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.1038/s41598-021-86460-3",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "Paper, Materials and methods: 10,749 training and 3,502 validation molecules, 222 added (Table S4, https://pmc-oa-opendata.s3.amazonaws.com/PMC7997998.1/41598_2021_86460_MOESM1_ESM.xlsx). RDKit reads 10,527 of the training blocks and 3,502 of the test blocks, which gives both numbers. The shipped .h5 is byte-identical to the authors' file; applied to the test file it gives R2 0.892 and MSE 0.362 (paper 0.892 and 0.359), and it predicts -10.5 for Alexa488 (Table S4: -11.09).",
+      "note": "Test set, not training data: Dataset/TST_LogP_3513_cleaned.sdf in the same zip (3,502 readable molecules), which the authors used for validation. The 10 training molecules that RDKit cannot read from their molecule block are left out (n_dropped). OPERA SMILES are RDKit canonical SMILES written from the molecule blocks; the SMILES field of the source keeps salts and often differs. Table S4 SMILES are as published. 8 added molecules repeat an OPERA training molecule, four of them with a different value. The inputs of the network are 319 RDKit atom-type and fragment counts."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
